@@ -30,4 +30,8 @@
     <string name="flow_archive_clock_enable">配信当時の時刻を表示</string>
     <string name="flow_archive_clock_hue">色相</string>
     <string name="flow_archive_clock_saturation">色の濃さ（0で白）</string>
+    <string name="flow_about_notice_title">非公式版</string>
+    <string name="flow_about_unofficial">SmartTube を個人的に改造した非公式版です。本家の作者とは無関係です。この版の不具合を本家に報告しないでください。</string>
+    <string name="flow_about_source">この改造版のソース</string>
+    <string name="flow_about_upstream">本家 SmartTube（MIT ライセンス, © yuliskov）</string>
 </resources>

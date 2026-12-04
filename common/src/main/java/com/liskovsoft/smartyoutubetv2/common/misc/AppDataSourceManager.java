@@ -75,7 +75,7 @@ public class AppDataSourceManager {
                     context.getString(R.string.settings_about), () -> AboutSettingsPresenter.instance(context).show(), R.drawable.settings_about));
         } else {
             settingItems.add(new SettingsItem(
-                    context.getString(R.string.settings_about), () -> AboutSimpleSettingsPresenter.instance(context).show(), R.drawable.settings_about));
+                    context.getString(R.string.settings_about), () -> com.liskovsoft.smartyoutubetv2.common.flow.FlowAboutPresenter.instance(context).show(), R.drawable.settings_about)); // SmartTube Flow
         }
 
         return settingItems;

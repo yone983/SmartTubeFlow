@@ -30,4 +30,8 @@
     <string name="flow_archive_clock_enable">Show the original stream time</string>
     <string name="flow_archive_clock_hue">Hue</string>
     <string name="flow_archive_clock_saturation">Saturation (0 = white)</string>
+    <string name="flow_about_notice_title">Unofficial build</string>
+    <string name="flow_about_unofficial">Personal, unofficial mod of SmartTube. Not affiliated with the SmartTube author. Please do not report its bugs to the original project.</string>
+    <string name="flow_about_source">Source of this mod</string>
+    <string name="flow_about_upstream">Original SmartTube (MIT License, © yuliskov)</string>
 </resources>
