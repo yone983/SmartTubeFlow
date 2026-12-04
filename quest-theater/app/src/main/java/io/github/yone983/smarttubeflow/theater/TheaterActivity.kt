@@ -1,0 +1,107 @@
+package io.github.yone983.smarttubeflow.theater
+
+import android.content.Intent
+import android.util.Log
+import androidx.core.net.toUri
+import com.meta.spatial.core.Entity
+import com.meta.spatial.core.Pose
+import com.meta.spatial.core.Quaternion
+import com.meta.spatial.core.SpatialFeature
+import com.meta.spatial.core.Vector3
+import com.meta.spatial.runtime.ReferenceSpace
+import com.meta.spatial.runtime.SceneTexture
+import com.meta.spatial.toolkit.AppSystemActivity
+import com.meta.spatial.toolkit.DpDisplayOptions
+import com.meta.spatial.toolkit.Grabbable
+import com.meta.spatial.toolkit.IntentPanelRegistration
+import com.meta.spatial.toolkit.Material
+import com.meta.spatial.toolkit.Mesh
+import com.meta.spatial.toolkit.MeshCollision
+import com.meta.spatial.toolkit.PanelRegistration
+import com.meta.spatial.toolkit.QuadShapeOptions
+import com.meta.spatial.toolkit.SceneObjectSystem
+import com.meta.spatial.toolkit.Transform
+import com.meta.spatial.toolkit.UIPanelSettings
+import com.meta.spatial.toolkit.createPanelEntity
+import com.meta.spatial.vr.VRFeature
+
+/** Immersive theater: the user's skydome all around, SmartTube Flow on a big panel in front. */
+class TheaterActivity : AppSystemActivity() {
+  private var skydome: Entity? = null
+
+  override fun registerFeatures(): List<SpatialFeature> = listOf(VRFeature(this))
+
+  override fun registerPanels(): List<PanelRegistration> =
+      listOf(
+          IntentPanelRegistration(
+              registrationId = R.id.smarttube_panel,
+              intentCreator = {
+                Intent(Intent.ACTION_MAIN).apply {
+                  setClassName(SMARTTUBE_PACKAGE, SMARTTUBE_ACTIVITY)
+                }
+              },
+              settingsCreator = {
+                UIPanelSettings(
+                    shape = QuadShapeOptions(width = PANEL_WIDTH_M, height = PANEL_WIDTH_M * 9f / 16f),
+                    display = DpDisplayOptions(width = 1280f, height = 720f),
+                )
+              },
+          ),
+      )
+
+  override fun onSceneReady() {
+    super.onSceneReady()
+
+    scene.setReferenceSpace(ReferenceSpace.LOCAL_FLOOR)
+    scene.setLightingEnvironment(
+        ambientColor = Vector3(0.6f),
+        sunColor = Vector3(0f),
+        sunDirection = -Vector3(1.0f, 3.0f, -2.0f),
+        environmentIntensity = 0.3f,
+    )
+    scene.setViewOrigin(0.0f, 0.0f, 0.0f, 0.0f)
+
+    skydome =
+        Entity.create(
+            listOf(
+                Mesh("mesh://skybox".toUri(), hittable = MeshCollision.NoCollision),
+                Material().apply { unlit = true },
+                Transform(Pose(Vector3(0f))),
+            ),
+        )
+    applySkydomeTexture()
+
+    Entity.createPanelEntity(
+        R.id.smarttube_panel,
+        Transform(Pose(Vector3(0f, 1.4f, -PANEL_DISTANCE_M), Quaternion(0f, 180f, 0f))),
+        Grabbable(),
+    )
+  }
+
+  private fun applySkydomeTexture() {
+    val entity = skydome ?: return
+    val future = systemManager.findSystem<SceneObjectSystem>().getSceneObject(entity)
+    if (future == null) {
+      Log.e(TAG, "Skydome scene object not found")
+      return
+    }
+    future.thenAccept { sceneObject ->
+      val material = sceneObject.mesh?.materials?.getOrNull(0)
+      if (material == null) {
+        Log.e(TAG, "Skydome material not found")
+        return@thenAccept
+      }
+      material.setRepeat(1f, 1f, 0.5f, 0f)
+      material.texture?.destroy()
+      material.setAlbedoTexture(SceneTexture(Skydome.load(this)))
+    }
+  }
+
+  companion object {
+    private const val TAG = "FlowTheater"
+    const val SMARTTUBE_PACKAGE = "io.github.yone983.smarttubeflow"
+    const val SMARTTUBE_ACTIVITY = "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+    private const val PANEL_WIDTH_M = 3.2f
+    private const val PANEL_DISTANCE_M = 3.0f
+  }
+}
