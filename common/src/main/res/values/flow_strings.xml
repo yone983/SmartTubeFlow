@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SmartTube Flow -->
+<resources>
+    <string name="flow_settings">SmartTube Flow</string>
+    <string name="flow_danmaku">Flowing comments</string>
+    <string name="flow_danmaku_enable">Show flowing comments</string>
+    <string name="flow_danmaku_on">Flowing comments: ON</string>
+    <string name="flow_danmaku_off">Flowing comments: OFF</string>
+    <string name="flow_danmaku_no_chat">This video has no live chat</string>
+    <string name="flow_opacity">Opacity</string>
+    <string name="flow_font_size">Font size (% of a lane)</string>
+    <string name="flow_lane_count">Number of lanes</string>
+    <string name="flow_bold">Bold text</string>
+    <string name="flow_speed">Speed</string>
+    <string name="flow_max_count">Max comments on screen</string>
+    <string name="flow_max_length">Max characters</string>
+    <string name="flow_range_top">Display range: top edge</string>
+    <string name="flow_range_bottom">Display range: bottom edge</string>
+    <string name="flow_colors">Colors</string>
+    <string name="flow_color_normal">Viewer</string>
+    <string name="flow_color_member">Member</string>
+    <string name="flow_color_moderator">Moderator</string>
+    <string name="flow_color_owner">Streamer</string>
+    <string name="flow_ng_words">NG words</string>
+    <string name="flow_ng_words_hint">Comma or line separated</string>
+    <string name="flow_ng_users">NG users</string>
+    <string name="flow_ng_users_hint">Names or channel ids (UC…), comma separated</string>
+    <string name="flow_reset">Reset to defaults</string>
+    <string name="flow_archive_clock">Stream time (archives)</string>
+    <string name="flow_archive_clock_enable">Show the original stream time</string>
+    <string name="flow_archive_clock_hue">Hue</string>
+    <string name="flow_archive_clock_saturation">Saturation (0 = white)</string>
+</resources>

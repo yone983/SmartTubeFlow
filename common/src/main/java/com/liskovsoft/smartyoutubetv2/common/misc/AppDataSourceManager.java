@@ -65,6 +65,8 @@ public class AppDataSourceManager {
                 context.getString(R.string.content_block_provider), () -> SponsorBlockSettingsPresenter.instance(context).show(), R.drawable.settings_block));
         settingItems.add(new SettingsItem(
                 context.getString(R.string.dearrow_provider), () -> DeArrowSettingsPresenter.instance(context).show(), R.drawable.settings_dearrow));
+        settingItems.add(new SettingsItem( // SmartTube Flow
+                context.getString(R.string.flow_settings), () -> com.liskovsoft.smartyoutubetv2.common.flow.FlowSettingsPresenter.instance(context).show(), R.drawable.action_flow_danmaku));
         settingItems.add(new SettingsItem(
                 context.getString(R.string.app_backup_restore), () -> BackupSettingsPresenter.instance(context).show(), R.drawable.settings_backup));
 

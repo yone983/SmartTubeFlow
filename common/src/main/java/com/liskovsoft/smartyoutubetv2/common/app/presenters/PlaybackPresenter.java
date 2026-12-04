@@ -66,6 +66,8 @@ public class PlaybackPresenter extends BasePresenter<PlaybackView> implements Pl
         mEventListeners.add(new HQDialogController());
         mEventListeners.add(new ChatController());
         mEventListeners.add(new CommentsController());
+        mEventListeners.add(new com.liskovsoft.smartyoutubetv2.common.flow.FlowDanmakuController()); // SmartTube Flow
+        mEventListeners.add(new com.liskovsoft.smartyoutubetv2.common.flow.FlowArchiveClockController()); // SmartTube Flow
     }
 
     public static PlaybackPresenter instance(Context context) {

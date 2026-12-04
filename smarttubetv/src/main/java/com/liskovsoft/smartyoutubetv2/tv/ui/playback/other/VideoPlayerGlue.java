@@ -126,6 +126,7 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         putAction(new AFRAction(context));
         putAction(new ScreenDimmingAction(context));
         putAction(new ChatAction(context));
+        putAction(new com.liskovsoft.smartyoutubetv2.tv.ui.playback.actions.FlowDanmakuAction(context)); // SmartTube Flow
         putAction(new PlaybackQueueAction(context));
         putAction(new ContentBlockAction(context));
         putAction(new ShareAction(context));
@@ -168,6 +169,9 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         }
         if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_CHAT)) {
             adapter.add(mActions.get(R.id.action_chat));
+        }
+        if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_FLOW_DANMAKU)) { // SmartTube Flow
+            adapter.add(mActions.get(R.id.action_flow_danmaku));
         }
         if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_SEARCH)) {
             adapter.add(mActions.get(R.id.action_search));

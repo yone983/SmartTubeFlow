@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SmartTube Flow -->
+<resources>
+    <string name="flow_settings">SmartTube Flow</string>
+    <string name="flow_danmaku">流れるコメント</string>
+    <string name="flow_danmaku_enable">流れるコメントを表示</string>
+    <string name="flow_danmaku_on">流れるコメント：ON</string>
+    <string name="flow_danmaku_off">流れるコメント：OFF</string>
+    <string name="flow_danmaku_no_chat">この動画にはライブチャットがありません</string>
+    <string name="flow_opacity">不透明度</string>
+    <string name="flow_font_size">文字サイズ（行の高さに対する％）</string>
+    <string name="flow_lane_count">行数</string>
+    <string name="flow_bold">太字</string>
+    <string name="flow_speed">速度</string>
+    <string name="flow_max_count">最大同時表示数</string>
+    <string name="flow_max_length">最大文字数</string>
+    <string name="flow_range_top">表示範囲：上端</string>
+    <string name="flow_range_bottom">表示範囲：下端</string>
+    <string name="flow_colors">色</string>
+    <string name="flow_color_normal">一般</string>
+    <string name="flow_color_member">メンバー</string>
+    <string name="flow_color_moderator">モデレーター</string>
+    <string name="flow_color_owner">配信者</string>
+    <string name="flow_ng_words">NGワード</string>
+    <string name="flow_ng_words_hint">カンマまたは改行区切り</string>
+    <string name="flow_ng_users">NGユーザー</string>
+    <string name="flow_ng_users_hint">名前またはチャンネルID（UC…）、カンマ区切り</string>
+    <string name="flow_reset">初期値に戻す</string>
+    <string name="flow_archive_clock">配信当時の時刻（アーカイブ）</string>
+    <string name="flow_archive_clock_enable">配信当時の時刻を表示</string>
+    <string name="flow_archive_clock_hue">色相</string>
+    <string name="flow_archive_clock_saturation">色の濃さ（0で白）</string>
+</resources>

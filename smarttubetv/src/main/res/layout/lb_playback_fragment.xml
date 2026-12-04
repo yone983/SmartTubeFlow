@@ -31,6 +31,13 @@
         android:paddingLeft="150sp"
         android:paddingRight="150sp"/>
 
+    <!-- SmartTube Flow: flowing comments (danmaku) -->
+    <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.flow.DanmakuView
+        android:id="@+id/flow_danmaku"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="false"/>
+
     <LinearLayout
         android:id="@+id/live_chat_wrapper"
         android:layout_width="300sp"

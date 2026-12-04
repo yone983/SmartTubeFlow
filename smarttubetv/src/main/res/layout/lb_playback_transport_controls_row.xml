@@ -199,6 +199,16 @@
                         android:layout_marginStart="@dimen/lb_playback_transport_time_margin"
                         style="?attr/playbackControlsTimeStyle" />
                 </RelativeLayout>
+
+                <!-- SmartTube Flow: original stream time (archives) -->
+                <com.liskovsoft.smartyoutubetv2.tv.ui.widgets.flow.ArchiveClockView
+                    android:id="@+id/flow_archive_clock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_below="@+id/current_time_wrapper"
+                    android:visibility="gone"
+                    style="?attr/playbackControlsTimeStyle" />
             </RelativeLayout>
         </RelativeLayout>
 
