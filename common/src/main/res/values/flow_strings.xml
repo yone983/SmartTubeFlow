@@ -34,4 +34,9 @@
     <string name="flow_about_unofficial">Personal, unofficial mod of SmartTube. Not affiliated with the SmartTube author. Please do not report its bugs to the original project.</string>
     <string name="flow_about_source">Source of this mod</string>
     <string name="flow_about_upstream">Original SmartTube (MIT License, © yuliskov)</string>
+    <string name="flow_archive_clock_format">Format</string>
+    <string name="flow_archive_clock_format_auto">Automatic (year only when not this year)</string>
+    <string name="flow_archive_clock_format_custom">Custom…</string>
+    <string name="flow_archive_clock_format_hint">e.g. yyyy/MM/dd(E) HH:mm:ss — y=year M=month d=day E=weekday H=hour m=minute s=second, literal text in \'quotes\'</string>
+    <string name="flow_archive_clock_format_invalid">Invalid format</string>
 </resources>

@@ -80,7 +80,7 @@ public class SubtitleSettingsPresenter extends BasePresenter<Void> {
     }
 
     private void appendMoreSubtitlesSwitch(AppDialogPresenter settingsPresenter) {
-        settingsPresenter.appendSingleSwitch(UiOptionItem.from("Unlock more subtitles",
+        settingsPresenter.appendSingleSwitch(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Unlock more subtitles"),
                 option -> MediaServiceData.instance().setMoreSubtitlesUnlocked(option.isSelected()),
                 MediaServiceData.instance().isMoreSubtitlesUnlocked()));
     }

@@ -332,7 +332,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
                 },
                 mPlayerTweaksData.isQuickSkipChaptersEnabled()));
 
-        options.add(UiOptionItem.from("OK -> " + getContext().getString(R.string.player_toggle_speed),
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "OK -> ") + getContext().getString(R.string.player_toggle_speed),
                 option -> mPlayerData.setOKButtonBehavior(option.isSelected() ? PlayerData.OK_TOGGLE_SPEED : PlayerData.OK_ONLY_UI),
                 mPlayerData.getOKButtonBehavior() == PlayerData.OK_TOGGLE_SPEED));
 
@@ -364,96 +364,96 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
                 },
                 mPlayerTweaksData.isQuickSkipVideosEnabled()));
 
-        options.add(UiOptionItem.from("Play/Pause -> OK",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Play/Pause -> OK"),
                 option -> mGeneralData.setRemapPlayToOKEnabled(option.isSelected()),
                 mGeneralData.isRemapPlayToOKEnabled()));
 
-        options.add(UiOptionItem.from("DPAD RIGHT/LEFT -> Volume Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "DPAD RIGHT/LEFT -> Volume Up/Down"),
                 option -> {
                     mGeneralData.setRemapDpadLeftToVolumeEnabled(option.isSelected());
                     mPlayerTweaksData.resetDpadLeftRightSettings();
                 },
                 mGeneralData.isRemapDpadLeftToVolumeEnabled()));
 
-        options.add(UiOptionItem.from("DPAD UP/DOWN -> Volume Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "DPAD UP/DOWN -> Volume Up/Down"),
                 option -> {
                     mGeneralData.setDpadUpDownAction(option.isSelected() ? GeneralData.ACTION_VOLUME_UP_DOWN : GeneralData.ACTION_UNDEFINED);
                     mPlayerTweaksData.resetDpadUpDownSettings();
                 },
                 mGeneralData.getDpadUpDownAction() == GeneralData.ACTION_VOLUME_UP_DOWN));
 
-        options.add(UiOptionItem.from("DPAD UP/DOWN -> Speed Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "DPAD UP/DOWN -> Speed Up/Down"),
                 option -> {
                     mGeneralData.setDpadUpDownAction(option.isSelected() ? GeneralData.ACTION_SPEED_UP_DOWN : GeneralData.ACTION_UNDEFINED);
                     mPlayerTweaksData.resetDpadUpDownSettings();
                 },
                 mGeneralData.getDpadUpDownAction() == GeneralData.ACTION_SPEED_UP_DOWN));
 
-        options.add(UiOptionItem.from("Numbers 3/1 -> Speed Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Numbers 3/1 -> Speed Up/Down"),
                 option -> mGeneralData.setRemapNumbersToSpeedEnabled(option.isSelected()),
                 mGeneralData.isRemapNumbersToSpeedEnabled()));
 
-        options.add(UiOptionItem.from("Next/Previous -> Fast Forward/Rewind",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Next/Previous -> Fast Forward/Rewind"),
                 option -> mGeneralData.setNextPreviousAction(option.isSelected() ? GeneralData.ACTION_FAST_FORWARD_REWIND : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getNextPreviousAction() == GeneralData.ACTION_FAST_FORWARD_REWIND));
 
-        options.add(UiOptionItem.from("Next/Previous -> Speed Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Next/Previous -> Speed Up/Down"),
                 option -> mGeneralData.setNextPreviousAction(option.isSelected() ? GeneralData.ACTION_SPEED_UP_DOWN : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getNextPreviousAction() == GeneralData.ACTION_SPEED_UP_DOWN));
 
-        options.add(UiOptionItem.from("Fast Forward/Rewind -> Next/Previous",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Fast Forward/Rewind -> Next/Previous"),
                 option -> mGeneralData.setFastForwardRewindAction(option.isSelected() ? GeneralData.ACTION_NEXT_PREVIOUS : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getFastForwardRewindAction() == GeneralData.ACTION_NEXT_PREVIOUS));
 
-        options.add(UiOptionItem.from("Fast Forward/Rewind -> Speed Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Fast Forward/Rewind -> Speed Up/Down"),
                 option -> mGeneralData.setFastForwardRewindAction(option.isSelected() ? GeneralData.ACTION_SPEED_UP_DOWN : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getFastForwardRewindAction() == GeneralData.ACTION_SPEED_UP_DOWN));
 
-        options.add(UiOptionItem.from("Fast Forward/Rewind -> Speed Toggle",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Fast Forward/Rewind -> Speed Toggle"),
                 option -> mGeneralData.setFastForwardRewindAction(option.isSelected() ? GeneralData.ACTION_SPEED_TOGGLE : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getFastForwardRewindAction() == GeneralData.ACTION_SPEED_TOGGLE));
 
-        options.add(UiOptionItem.from("S -> Speed Toggle",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "S -> Speed Toggle"),
                 option -> mGeneralData.setRemapSToSpeedToggleEnabled(option.isSelected()),
                 mGeneralData.isRemapSToSpeedToggleEnabled()));
 
-        options.add(UiOptionItem.from("Page Up/Down -> Next/Previous",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Page Up/Down -> Next/Previous"),
                 option -> mGeneralData.setPageUpDownAction(option.isSelected() ? GeneralData.ACTION_NEXT_PREVIOUS : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getPageUpDownAction() == GeneralData.ACTION_NEXT_PREVIOUS));
 
-        options.add(UiOptionItem.from("Page Up/Down -> Like/Dislike",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Page Up/Down -> Like/Dislike"),
                 option -> mGeneralData.setPageUpDownAction(option.isSelected() ? GeneralData.ACTION_LIKE_DISLIKE : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getPageUpDownAction() == GeneralData.ACTION_LIKE_DISLIKE));
 
-        options.add(UiOptionItem.from("Page Up/Down -> Speed Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Page Up/Down -> Speed Up/Down"),
                 option -> mGeneralData.setPageUpDownAction(option.isSelected() ? GeneralData.ACTION_SPEED_UP_DOWN : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getPageUpDownAction() == GeneralData.ACTION_SPEED_UP_DOWN));
         
-        options.add(UiOptionItem.from("Page Up/Down -> Speed Down/Up",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Page Up/Down -> Speed Down/Up"),
                 option -> mGeneralData.setPageUpDownAction(option.isSelected() ? GeneralData.ACTION_SPEED_DOWN_UP : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getPageUpDownAction() == GeneralData.ACTION_SPEED_DOWN_UP));
 
-        options.add(UiOptionItem.from("Channel Up/Down -> Volume Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Channel Up/Down -> Volume Up/Down"),
                 option -> mGeneralData.setChannelUpDownAction(option.isSelected() ? GeneralData.ACTION_VOLUME_UP_DOWN : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getChannelUpDownAction() == GeneralData.ACTION_VOLUME_UP_DOWN));
 
-        options.add(UiOptionItem.from("Channel Up/Down -> Next/Previous",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Channel Up/Down -> Next/Previous"),
                 option -> mGeneralData.setChannelUpDownAction(option.isSelected() ? GeneralData.ACTION_NEXT_PREVIOUS : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getChannelUpDownAction() == GeneralData.ACTION_NEXT_PREVIOUS));
 
-        options.add(UiOptionItem.from("Channel Up/Down -> Like/Dislike",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Channel Up/Down -> Like/Dislike"),
                 option -> mGeneralData.setChannelUpDownAction(option.isSelected() ? GeneralData.ACTION_LIKE_DISLIKE : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getChannelUpDownAction() == GeneralData.ACTION_LIKE_DISLIKE));
 
-        options.add(UiOptionItem.from("Channel Up/Down -> Speed Up/Down",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Channel Up/Down -> Speed Up/Down"),
                 option -> mGeneralData.setChannelUpDownAction(option.isSelected() ? GeneralData.ACTION_SPEED_UP_DOWN : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getChannelUpDownAction() == GeneralData.ACTION_SPEED_UP_DOWN));
 
-        options.add(UiOptionItem.from("Channel Up/Down -> Speed Toggle",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Channel Up/Down -> Speed Toggle"),
                 option -> mGeneralData.setChannelUpDownAction(option.isSelected() ? GeneralData.ACTION_SPEED_TOGGLE : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getChannelUpDownAction() == GeneralData.ACTION_SPEED_TOGGLE));
 
-        options.add(UiOptionItem.from("Channel Up/Down -> Search",
+        options.add(UiOptionItem.from(com.liskovsoft.smartyoutubetv2.common.flow.FlowI18n.tr(getContext(), "Channel Up/Down -> Search"),
                 option -> mGeneralData.setChannelUpDownAction(option.isSelected() ? GeneralData.ACTION_SEARCH : GeneralData.ACTION_UNDEFINED),
                 mGeneralData.getChannelUpDownAction() == GeneralData.ACTION_SEARCH));
 

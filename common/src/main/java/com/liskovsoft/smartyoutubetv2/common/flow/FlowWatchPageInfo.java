@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 
 /**
  * SmartTube Flow: data that SmartTube's own (TV client) metadata doesn't have, read from the web watch page.<br/>
- * Currently: live broadcast start/end time.
+ * Currently: live broadcast start/end time, chat replay continuation.
  */
 public class FlowWatchPageInfo {
     private static final String TAG = FlowWatchPageInfo.class.getSimpleName();
@@ -24,6 +24,8 @@ public class FlowWatchPageInfo {
     private static final Pattern BROADCAST_DETAILS = Pattern.compile("\"liveBroadcastDetails\":\\{([^}]*)\\}");
     private static final Pattern START = Pattern.compile("\"startTimestamp\":\"([^\"]+)\"");
     private static final Pattern END = Pattern.compile("\"endTimestamp\":\"([^\"]+)\"");
+    private static final Pattern CHAT_CONTINUATION = Pattern.compile("\"liveChatRenderer\":\\{\"continuations\":\\[\\{\"reloadContinuationData\":\\{\"continuation\":\"([^\"]+)\"");
+    private static final Pattern CLIENT_VERSION = Pattern.compile("\"INNERTUBE_CONTEXT_CLIENT_VERSION\":\"([^\"]+)\"");
     private static final Pattern TIMESTAMP = Pattern.compile("(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.\\d+)?(Z|[+-]\\d{2}:?\\d{2})?");
 
     public final String videoId;
@@ -31,24 +33,56 @@ public class FlowWatchPageInfo {
     public final long startMs;
     /** epoch ms, 0 if unknown (e.g. still live) */
     public final long endMs;
+    /** Chat replay continuation of an archive (null when there is no replay) */
+    @Nullable
+    public final String chatReplayContinuation;
+    /** WEB client version, needed for the chat replay API */
+    @Nullable
+    public final String clientVersion;
 
-    private FlowWatchPageInfo(String videoId, long startMs, long endMs) {
+    private static FlowWatchPageInfo sCached;
+
+    private FlowWatchPageInfo(String videoId, long startMs, long endMs, String chatReplayContinuation, String clientVersion) {
         this.videoId = videoId;
         this.startMs = startMs;
         this.endMs = endMs;
+        this.chatReplayContinuation = chatReplayContinuation;
+        this.clientVersion = clientVersion;
     }
 
-    /** Blocking network call. Never returns null; fields are 0 when unknown. */
-    public static FlowWatchPageInfo fetch(String videoId) {
+    /**
+     * Blocking network call. Never returns null; fields are 0/null when unknown.<br/>
+     * The last result is cached, so several controllers can ask for the same video.
+     */
+    public static synchronized FlowWatchPageInfo fetch(String videoId) {
+        if (sCached != null && sCached.videoId.equals(videoId)) {
+            return sCached;
+        }
         String html = download("https://www.youtube.com/watch?v=" + videoId + "&hl=en&bpctr=9999999999&has_verified=1");
-        return parse(videoId, html);
+        FlowWatchPageInfo info = parse(videoId, html);
+        if (html != null) {
+            sCached = info;
+        }
+        return info;
     }
 
     static FlowWatchPageInfo parse(String videoId, @Nullable String html) {
         long start = 0;
         long end = 0;
+        String continuation = null;
+        String clientVersion = null;
 
         if (html != null) {
+            Matcher chat = CHAT_CONTINUATION.matcher(html);
+            // Live chat keys look like "0ofMy...", replays like "op2w..."
+            if (chat.find() && !chat.group(1).startsWith("0ofMy")) {
+                continuation = unescapeJson(chat.group(1));
+            }
+            Matcher version = CLIENT_VERSION.matcher(html);
+            if (version.find()) {
+                clientVersion = version.group(1);
+            }
+
             Matcher details = BROADCAST_DETAILS.matcher(html);
             if (details.find()) {
                 String json = details.group(1);
@@ -63,7 +97,22 @@ public class FlowWatchPageInfo {
             }
         }
 
-        return new FlowWatchPageInfo(videoId, start, end);
+        return new FlowWatchPageInfo(videoId, start, end, continuation, clientVersion);
+    }
+
+    /** Decodes backslash-u escapes (e.g. "%3D" is sometimes written escaped) used inside the page's JSON. */
+    private static String unescapeJson(String value) {
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c == '\\' && i + 5 < value.length() && value.charAt(i + 1) == 'u') {
+                result.append((char) Integer.parseInt(value.substring(i + 2, i + 6), 16));
+                i += 5;
+            } else {
+                result.append(c);
+            }
+        }
+        return result.toString();
     }
 
     /** "2024-11-29T13:02:03+00:00" → epoch ms (0 on error). Works on old Android (no 'X' pattern). */

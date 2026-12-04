@@ -12,7 +12,9 @@ import androidx.core.view.ViewCompat;
 import com.liskovsoft.smartyoutubetv2.common.flow.FlowArchiveClockSink;
 import com.liskovsoft.smartyoutubetv2.common.flow.FlowDanmakuData;
 
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
 
 /**
@@ -22,6 +24,8 @@ import java.util.Locale;
 public class ArchiveClockView extends AppCompatTextView implements FlowArchiveClockSink {
     private static final long UPDATE_MS = 250;
     private Source mSource;
+    /** null = automatic format */
+    private SimpleDateFormat mCustomFormat;
     private final Calendar mCalendar = Calendar.getInstance();
     private final Runnable mUpdate = this::update;
 
@@ -75,6 +79,15 @@ public class ArchiveClockView extends AppCompatTextView implements FlowArchiveCl
         // HSL(hue, s%, 100 - 0.35 * s %)
         float lightness = (100f - 0.35f * saturation) / 100f;
         setTextColor(ColorUtils.HSLToColor(new float[] {hue, saturation / 100f, lightness}));
+        String pattern = data.getArchiveClockFormat();
+        mCustomFormat = null;
+        if (pattern != null && !pattern.trim().isEmpty()) {
+            try {
+                mCustomFormat = new SimpleDateFormat(pattern, Locale.getDefault()); // device time zone
+            } catch (IllegalArgumentException e) {
+                mCustomFormat = null; // invalid pattern: fall back to automatic
+            }
+        }
         if (!data.isArchiveClockEnabled()) {
             mSource = null;
         }
@@ -124,6 +137,10 @@ public class ArchiveClockView extends AppCompatTextView implements FlowArchiveCl
     }
 
     private String format(long timeMs) {
+        if (mCustomFormat != null) {
+            return mCustomFormat.format(new Date(timeMs));
+        }
+
         int currentYear = Calendar.getInstance().get(Calendar.YEAR);
         mCalendar.setTimeInMillis(timeMs); // device time zone
         int year = mCalendar.get(Calendar.YEAR);

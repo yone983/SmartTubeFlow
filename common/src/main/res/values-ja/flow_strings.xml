@@ -34,4 +34,9 @@
     <string name="flow_about_unofficial">SmartTube を個人的に改造した非公式版です。本家の作者とは無関係です。この版の不具合を本家に報告しないでください。</string>
     <string name="flow_about_source">この改造版のソース</string>
     <string name="flow_about_upstream">本家 SmartTube（MIT ライセンス, © yuliskov）</string>
+    <string name="flow_archive_clock_format">表示形式</string>
+    <string name="flow_archive_clock_format_auto">自動（今年以外のときだけ年を表示）</string>
+    <string name="flow_archive_clock_format_custom">カスタム…</string>
+    <string name="flow_archive_clock_format_hint">例: yyyy/MM/dd(E) HH:mm:ss　y=年 M=月 d=日 E=曜日 H=時 m=分 s=秒。英字をそのまま出したいときは \'…\' で囲む</string>
+    <string name="flow_archive_clock_format_invalid">形式が正しくありません</string>
 </resources>

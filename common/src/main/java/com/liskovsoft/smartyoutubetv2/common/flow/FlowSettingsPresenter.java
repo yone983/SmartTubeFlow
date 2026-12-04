@@ -149,10 +149,68 @@ public class FlowSettingsPresenter extends BasePresenter<Void> {
 
         dialog.appendCheckedCategory(getContext().getString(R.string.flow_archive_clock), options);
 
+        appendClockFormatCategory(dialog);
+
         appendIntCategory(dialog, R.string.flow_archive_clock_hue, "%d",
                 range(0, 360, 15), mData.getArchiveClockHue(), mData::setArchiveClockHue);
         appendIntCategory(dialog, R.string.flow_archive_clock_saturation, "%d",
                 range(0, 100, 10), mData.getArchiveClockSaturation(), mData::setArchiveClockSaturation);
+    }
+
+    private static final String[] CLOCK_PRESETS = {
+            "yyyy/MM/dd(E) HH:mm:ss",
+            "yyyy/M/d(E) H:mm:ss",
+            "yyyy年M月d日(E) HH:mm:ss",
+            "M月d日(E) HH:mm:ss",
+            "yy/MM/dd HH:mm",
+            "M/d HH:mm",
+            "HH:mm:ss",
+    };
+
+    private void appendClockFormatCategory(AppDialogPresenter dialog) {
+        String current = mData.getArchiveClockFormat();
+        List<OptionItem> options = new ArrayList<>();
+
+        options.add(UiOptionItem.from(getContext().getString(R.string.flow_archive_clock_format_auto) + "  " + sample("M/d(E) HH:mm:ss"),
+                option -> { mData.setArchiveClockFormat(""); applyChanges(); }, current.isEmpty()));
+
+        boolean isPreset = current.isEmpty();
+        for (String pattern : CLOCK_PRESETS) {
+            isPreset |= pattern.equals(current);
+            options.add(UiOptionItem.from(sample(pattern) + "   [" + pattern + "]",
+                    option -> { mData.setArchiveClockFormat(pattern); applyChanges(); }, pattern.equals(current)));
+        }
+
+        String customTitle = getContext().getString(R.string.flow_archive_clock_format_custom) + (isPreset ? "" : "  " + sample(current) + "   [" + current + "]");
+        options.add(UiOptionItem.from(customTitle, option -> SimpleEditDialog.show(getContext(),
+                getContext().getString(R.string.flow_archive_clock_format),
+                getContext().getString(R.string.flow_archive_clock_format_hint),
+                current.isEmpty() ? CLOCK_PRESETS[0] : current,
+                newValue -> {
+                    if (sample(newValue) == null) {
+                        com.liskovsoft.sharedutils.helpers.MessageHelpers.showMessage(getContext(), R.string.flow_archive_clock_format_invalid);
+                        return false;
+                    }
+                    mData.setArchiveClockFormat(newValue.trim());
+                    applyChanges();
+                    return true;
+                }), !isPreset));
+
+        String title = getContext().getString(R.string.flow_archive_clock_format) + ": "
+                + (current.isEmpty() ? getContext().getString(R.string.flow_archive_clock_format_auto) : current);
+        dialog.appendRadioCategory(title, options);
+    }
+
+    /** Current time formatted with the pattern, or null if the pattern is invalid. */
+    private static String sample(String pattern) {
+        if (pattern == null || pattern.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            return new java.text.SimpleDateFormat(pattern.trim(), java.util.Locale.getDefault()).format(new java.util.Date());
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     private static String preview(String raw) {
@@ -180,6 +238,11 @@ public class FlowSettingsPresenter extends BasePresenter<Void> {
         FlowArchiveClockController clockController = PlaybackPresenter.instance(getContext()).getController(FlowArchiveClockController.class);
         if (clockController != null) {
             clockController.updateState();
+        }
+
+        FlowChatReplayController replayController = PlaybackPresenter.instance(getContext()).getController(FlowChatReplayController.class);
+        if (replayController != null) {
+            replayController.updateState();
         }
 
         FlowDanmakuController controller = PlaybackPresenter.instance(getContext()).getController(FlowDanmakuController.class);

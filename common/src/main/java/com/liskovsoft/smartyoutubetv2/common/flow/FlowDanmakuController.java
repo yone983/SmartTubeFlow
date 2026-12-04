@@ -14,8 +14,6 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.playback.BasePlayerContr
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerUI;
 import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 
-import java.util.List;
-
 import io.reactivex.disposables.Disposable;
 
 /**
@@ -80,11 +78,12 @@ public class FlowDanmakuController extends BasePlayerController {
         boolean enabled = buttonState != PlayerUI.BUTTON_ON;
         getData().setEnabled(enabled);
         updateState();
+        FlowChatReplayController replay = getController(FlowChatReplayController.class);
+        if (replay != null) {
+            replay.updateState();
+        }
 
         String message = getContext().getString(enabled ? R.string.flow_danmaku_on : R.string.flow_danmaku_off);
-        if (enabled && mLiveChatKey == null) {
-            message += "\n" + getContext().getString(R.string.flow_danmaku_no_chat);
-        }
         MessageHelpers.showMessage(getContext(), message);
     }
 
@@ -107,6 +106,7 @@ public class FlowDanmakuController extends BasePlayerController {
         FlowDanmakuSink sink = FlowDanmakuSink.Registry.get();
         if (sink != null) {
             sink.clear();
+            sink.setSmoothing(true);
             syncPlayerState(sink);
         }
 
@@ -143,52 +143,11 @@ public class FlowDanmakuController extends BasePlayerController {
             return;
         }
 
-        String message = chatItem.getMessage();
-        if (message == null || message.trim().isEmpty() || isBanned(chatItem)) {
-            return;
-        }
-
         FlowDanmakuData data = getData();
-        sink.addComment(truncate(message.trim(), data.getMaxLength()), data.getColor(chatItem.getAuthorType()));
-    }
-
-    private boolean isBanned(ChatItem chatItem) {
-        FlowDanmakuData data = getData();
-
-        List<String> ngUsers = data.getNgUsers();
-        if (!ngUsers.isEmpty()) {
-            String name = lower(chatItem.getAuthorName());
-            String channelId = lower(chatItem.getAuthorChannelId());
-            for (String user : ngUsers) {
-                if (user.equals(name) || user.equals(channelId) || ("@" + user).equals(name) || user.equals("@" + name)) {
-                    return true;
-                }
-            }
+        String text = FlowComments.toDisplayText(data, chatItem.getMessage(), chatItem.getAuthorName(), chatItem.getAuthorChannelId());
+        if (text != null) {
+            sink.addComment(text, data.getColor(chatItem.getAuthorType()));
         }
-
-        List<String> ngWords = data.getNgWords();
-        if (!ngWords.isEmpty()) {
-            String message = lower(chatItem.getMessage());
-            for (String word : ngWords) {
-                if (message.contains(word)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
-    private static String lower(String value) {
-        return value != null ? value.toLowerCase() : "";
-    }
-
-    private static String truncate(String text, int maxLength) {
-        if (maxLength <= 0 || text.codePointCount(0, text.length()) <= maxLength) {
-            return text;
-        }
-        int end = text.offsetByCodePoints(0, maxLength);
-        return text.substring(0, end) + "…";
     }
 
     private void syncPlayerState(FlowDanmakuSink sink) {

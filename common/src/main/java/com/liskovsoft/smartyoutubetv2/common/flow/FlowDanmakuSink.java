@@ -17,6 +17,11 @@ public interface FlowDanmakuSink {
     void setPlaying(boolean playing);
     /** Playback speed multiplier (1.0 = normal). */
     void setSpeed(float speed);
+    /**
+     * true: live chat arrives in batches, spread them over time.<br/>
+     * false: comments already have exact timing (chat replay), show them at once.
+     */
+    void setSmoothing(boolean smoothing);
     /** Re-read appearance settings (font size, opacity...). */
     void applySettings(FlowDanmakuData data);
 

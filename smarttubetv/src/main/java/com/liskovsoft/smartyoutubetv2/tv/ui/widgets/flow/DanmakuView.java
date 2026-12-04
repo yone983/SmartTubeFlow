@@ -45,6 +45,7 @@ public class DanmakuView extends View implements FlowDanmakuSink {
     private final Paint mStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private boolean mPlaying = true;
+    private boolean mSmoothing = true;
     private float mSpeed = 1f;
     private long mLastFrameMs;
     private long mLastReleaseMs;
@@ -145,6 +146,11 @@ public class DanmakuView extends View implements FlowDanmakuSink {
             mPlaying = playing;
             kick();
         }
+    }
+
+    @Override
+    public void setSmoothing(boolean smoothing) {
+        mSmoothing = smoothing;
     }
 
     @Override
@@ -262,7 +268,7 @@ public class DanmakuView extends View implements FlowDanmakuSink {
             return;
         }
 
-        long interval = SPREAD_MS / Math.max(1, mPending.size());
+        long interval = mSmoothing ? SPREAD_MS / Math.max(1, mPending.size()) : 0;
         if (now - mLastReleaseMs < interval) {
             return;
         }

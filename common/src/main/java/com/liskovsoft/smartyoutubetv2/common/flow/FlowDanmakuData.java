@@ -136,6 +136,13 @@ public class FlowDanmakuData {
     public int getArchiveClockSaturation() { return getInt("archive_clock_saturation", 0); }
     public void setArchiveClockSaturation(int value) { putInt("archive_clock_saturation", value); }
 
+    /**
+     * java.text.SimpleDateFormat pattern, e.g. "yyyy/MM/dd(E) HH:mm:ss".<br/>
+     * Empty = automatic: "M/d(E) HH:mm:ss", with "yyyy/" in front when the year is not the current one.
+     */
+    public String getArchiveClockFormat() { return getString("archive_clock_format"); }
+    public void setArchiveClockFormat(String pattern) { putString("archive_clock_format", pattern != null ? pattern : ""); }
+
     private static List<String> splitLines(String raw) {
         if (raw == null || raw.trim().isEmpty()) {
             return Collections.emptyList();
