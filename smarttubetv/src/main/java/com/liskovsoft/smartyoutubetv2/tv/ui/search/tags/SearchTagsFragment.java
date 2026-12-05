@@ -64,7 +64,8 @@ public class SearchTagsFragment extends SearchTagsFragmentBase {
 
         setupEventListeners();
         setKeyboardAutoShowEnabled(mSearchData.isKeyboardAutoShowEnabled());
-        setKeyboardFixEnabled(mSearchData.isKeyboardFixEnabled());
+        // SmartTube Flow: Quest's virtual keyboard needs the Enter key fix
+        setKeyboardFixEnabled(mSearchData.isKeyboardFixEnabled() || com.liskovsoft.smartyoutubetv2.common.flow.FlowDevice.isQuest());
         setTypingCorrectionDisabled(mSearchData.isTypingCorrectionDisabled());
     }
 
@@ -378,7 +379,9 @@ public class SearchTagsFragment extends SearchTagsFragmentBase {
             return false;
         }
 
-        boolean isVoice = mNewQuery == null && newQuery.length() > 1;
+        // SmartTube Flow: on Quest the keyboard commits whole words at once (IME conversion, swipe),
+        // which looked like voice input and started a search in the middle of typing.
+        boolean isVoice = mNewQuery == null && newQuery.length() > 1 && !com.liskovsoft.smartyoutubetv2.common.flow.FlowDevice.isQuest();
 
         mNewQuery = newQuery;
 

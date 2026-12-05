@@ -163,6 +163,13 @@ public final class SeekBar extends View {
      * Set progress within 0 and {@link #getMax()}
      */
     public void setProgress(int progress) {
+        if (mIsDragging) {
+            return; // SmartTube Flow: don't let playback updates fight the finger while dragging
+        }
+        setProgressInt(progress);
+    }
+
+    private void setProgressInt(int progress) {
         if (progress > mMax) {
             progress = mMax;
         } else if (progress < 0) {
@@ -381,6 +388,7 @@ public final class SeekBar extends View {
 
             case MotionEvent.ACTION_CANCEL:
                 if (mIsDragging) {
+                    // SmartTube Flow: parents may steal a long drag (cancel), commit the last position anyway
                     onStopTrackingTouch();
                     setPressed(false);
                 }
@@ -430,10 +438,8 @@ public final class SeekBar extends View {
         progress += scale * range + getMin();
 
         setHotspot(x, y);
-        setProgress(Math.round(progress));
-        if (mAccessibilitySeekListener != null) {
-            mAccessibilitySeekListener.onAccessibilitySeekProgress(mProgress);
-        }
+        setProgressInt(Math.round(progress));
+        // SmartTube Flow: seek once on release, not on every move (many seeks in a row garble the audio)
     }
 
     /**
@@ -459,6 +465,9 @@ public final class SeekBar extends View {
      */
     void onStopTrackingTouch() {
         mIsDragging = false;
+        if (mAccessibilitySeekListener != null) {
+            mAccessibilitySeekListener.onAccessibilitySeekProgress(mProgress);
+        }
     }
 
     public synchronized int getMin() {

@@ -555,7 +555,8 @@ public class PlaybackFragment extends SeekModePlaybackFragment implements Playba
     }
 
     private void initializeDoubleTapHandler() {
-        if (getContext() == null || getView() == null || !Helpers.isTouchSupported(getContext())) {
+        if (getContext() == null || getView() == null
+                || !(Helpers.isTouchSupported(getContext()) || com.liskovsoft.smartyoutubetv2.common.flow.FlowDevice.isQuest())) { // SmartTube Flow
             return;
         }
 

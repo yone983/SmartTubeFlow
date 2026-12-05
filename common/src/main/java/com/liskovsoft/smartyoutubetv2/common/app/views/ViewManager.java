@@ -151,6 +151,7 @@ public class ViewManager {
                 try {
                     Log.d(TAG, "Launching parent activity: " + parentActivity.getSimpleName());
                     Intent intent = new Intent(activity, parentActivity);
+                    addQuestFlags(intent);
 
                     safeStartActivity(activity, intent);
                 } catch (ActivityNotFoundException e) {
@@ -195,8 +196,19 @@ public class ViewManager {
 
         // Fix: Calling startActivity() from outside of an Activity  context requires the FLAG_ACTIVITY_NEW_TASK flag
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        addQuestFlags(intent);
 
         safeStartActivity(mContext, intent);
+    }
+
+    /**
+     * SmartTube Flow: on Quest all screens share one task (= one window), see stquest manifest.<br/>
+     * Reuse the existing screen instead of stacking a new one, like singleInstance did.
+     */
+    private static void addQuestFlags(Intent intent) {
+        if (com.liskovsoft.smartyoutubetv2.common.flow.FlowDevice.isQuest()) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+        }
     }
 
     private boolean doThrottle() {

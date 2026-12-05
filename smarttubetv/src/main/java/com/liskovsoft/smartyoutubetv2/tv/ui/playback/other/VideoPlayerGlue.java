@@ -152,6 +152,10 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
         }
         //adapter.add(mRewindAction);
         //adapter.add(mFastForwardAction);
+        if (com.liskovsoft.smartyoutubetv2.common.flow.FlowDevice.isQuest()) { // SmartTube Flow: no D-pad on Quest
+            adapter.add(mRewindAction);
+            adapter.add(mFastForwardAction);
+        }
         if (mPlayerTweaksData.isPlayerButtonEnabled(PlayerTweaksData.PLAYER_BUTTON_NEXT)) {
             adapter.add(mSkipNextAction);
         }
@@ -294,6 +298,23 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
     }
 
     /** Skips backwards 10 seconds. */
+    /** SmartTube Flow: on-screen rewind/fast forward step (Quest). */
+    private long getSeekStepMs() {
+        int step = com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData.instance(getContext()).getSeekIncrementMs();
+        return step > 0 ? step : TEN_SECONDS;
+    }
+
+    private void seekBy(long deltaMs) {
+        if (isSeekBlocked()) {
+            return;
+        }
+        long newPosition = Math.max(0, getCurrentPosition() + deltaMs);
+        if (getDuration() > 0) {
+            newPosition = Math.min(newPosition, getDuration() - 1_000);
+        }
+        getPlayerAdapter().seekTo(newPosition);
+    }
+
     public void rewind() {
         if (isSeekBlocked()) {
             return;
@@ -396,10 +417,10 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
 
         // Primary actions are handled manually.
         if (action == mRewindAction) {
-            rewind();
+            seekBy(-getSeekStepMs()); // SmartTube Flow: step = "seek interval" setting
             handled = true;
         } else if (action == mFastForwardAction) {
-            fastForward();
+            seekBy(getSeekStepMs());
             handled = true;
         } else if (mActions.containsKey((int) action.getId())) {
             mActionListener.onAction((int) action.getId(), getActionIndex(action));
