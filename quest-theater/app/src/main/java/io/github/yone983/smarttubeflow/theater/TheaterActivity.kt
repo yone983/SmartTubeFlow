@@ -60,6 +60,8 @@ class TheaterActivity : AppSystemActivity() {
         environmentIntensity = 0.3f,
     )
     scene.setViewOrigin(0.0f, 0.0f, 0.0f, 0.0f)
+    // Panels are compositor layers: punch holes so the skydome doesn't paint over them
+    scene.enableHolePunching(true)
 
     skydome =
         Entity.create(
@@ -73,7 +75,8 @@ class TheaterActivity : AppSystemActivity() {
 
     Entity.createPanelEntity(
         R.id.smarttube_panel,
-        Transform(Pose(Vector3(0f, 1.4f, -PANEL_DISTANCE_M), Quaternion(0f, 180f, 0f))),
+        // The user looks along +z (view origin yaw 0), so "in front" is +z
+        Transform(Pose(Vector3(0f, 1.4f, PANEL_DISTANCE_M), Quaternion(0f, 0f, 0f))),
         Grabbable(),
     )
   }

@@ -4,33 +4,56 @@
     - On Horizon OS every task is its own window. Upstream uses singleInstance for every screen
       (one task each), so each menu opened a new window and BACK couldn't return to the old one.
       Here all screens live in one task (ViewManager reorders them with FLAG_ACTIVITY_REORDER_TO_FRONT).
+    - layout: 16:9 window like a TV, so the UI (scaled to the window width) looks as designed.
     - allowEmbedded: lets "SmartTube Flow Theater" host these screens inside its VR panel.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.browse.BrowseActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.channel.ChannelActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.channeluploads.ChannelUploadsActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.playback.PlaybackActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.search.tags.SearchTagsActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.webbrowser.WebBrowserActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.AppDialogActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.AppDialogActivityOpaque"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.signin.SignInActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.liskovsoft.smartyoutubetv2.tv.ui.adddevice.AddDeviceActivity"
-            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode" />
+            android:launchMode="singleTop" android:allowEmbedded="true" tools:replace="android:launchMode">
+            <layout android:defaultWidth="1280dp" android:defaultHeight="720dp" />
+        </activity>
         <activity android:name="com.jakewharton.processphoenix.PhoenixActivity" android:allowEmbedded="true" />
     </application>
 </manifest>
