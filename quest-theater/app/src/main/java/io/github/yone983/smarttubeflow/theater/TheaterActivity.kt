@@ -38,6 +38,7 @@ class TheaterActivity : AppSystemActivity() {
               intentCreator = {
                 Intent(Intent.ACTION_MAIN).apply {
                   setClassName(SMARTTUBE_PACKAGE, SMARTTUBE_ACTIVITY)
+                  putExtra("flow_theater", true) // shows SmartTube Flow's own BACK button
                 }
               },
               settingsCreator = {

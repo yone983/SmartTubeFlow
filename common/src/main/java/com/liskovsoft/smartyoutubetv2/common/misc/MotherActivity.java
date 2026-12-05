@@ -73,6 +73,7 @@ public class MotherActivity extends FragmentActivity {
 
         Log.d(TAG, "Starting %s...", this.getClass().getSimpleName());
 
+        com.liskovsoft.smartyoutubetv2.common.flow.FlowDevice.onIntent(getIntent()); // SmartTube Flow
         mIsOculusQuestFixEnabled = PlayerTweaksData.instance(this).isOculusQuestFixEnabled();
         mIsFullscreenModeEnabled = GeneralData.instance(this).isFullscreenModeEnabled();
 
@@ -216,6 +217,8 @@ public class MotherActivity extends FragmentActivity {
         // 4K fix with AFR
         applyCustomConfig();
 
+        com.liskovsoft.smartyoutubetv2.common.flow.FlowBackButton.attachIfNeeded(this); // SmartTube Flow
+
         applyFullscreenModeIfNeeded();
 
         // Restore this activity's screensaver policy after returning to the foreground.
@@ -271,6 +274,14 @@ public class MotherActivity extends FragmentActivity {
             float uiScale = MainUIData.instance(context).getUIScale();
             // Take into the account screen orientation (e.g. when running on phone)
             int widthPixels = Math.max(displayMetrics.widthPixels, displayMetrics.heightPixels);
+            // SmartTube Flow: on Quest the default display is much bigger than our window (UI was ~2x too big).
+            // Scale to the real window instead.
+            if (com.liskovsoft.smartyoutubetv2.common.flow.FlowDevice.isQuest() && VERSION.SDK_INT >= 30) {
+                android.graphics.Rect bounds = getWindowManager().getCurrentWindowMetrics().getBounds();
+                if (bounds.width() > 0 && bounds.height() > 0) {
+                    widthPixels = Math.max(bounds.width(), bounds.height());
+                }
+            }
             float widthRatio = DEFAULT_WIDTH / widthPixels;
             float density = DEFAULT_DENSITY / widthRatio * uiScale;
             displayMetrics.density = density;

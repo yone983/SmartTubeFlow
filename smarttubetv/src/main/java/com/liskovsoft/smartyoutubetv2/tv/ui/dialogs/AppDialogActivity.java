@@ -36,6 +36,27 @@ public class AppDialogActivity extends MotherActivity {
         mGlobalKeyTranslator.apply();
     }
 
+    /**
+     * SmartTube Flow: on Quest a click outside of the menu closes it (no need for BACK, which
+     * can't even be sent inside SmartTube Flow Theater).
+     */
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (event.getActionMasked() == android.view.MotionEvent.ACTION_DOWN
+                && com.liskovsoft.smartyoutubetv2.common.flow.FlowDevice.isQuest()) {
+            android.view.View pane = findViewById(R.id.settings_preference_fragment_container);
+            if (pane != null && pane.isShown() && pane.getWidth() > 0) {
+                android.graphics.Rect bounds = new android.graphics.Rect();
+                pane.getGlobalVisibleRect(bounds);
+                if (!bounds.contains((int) event.getX(), (int) event.getY())) {
+                    finish();
+                    return true;
+                }
+            }
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
     @Override
     protected void initTheme() {
         int settingsThemeResId = MainUIData.instance(this).getColorScheme().settingsThemeResId;
