@@ -3,4 +3,10 @@
     <string name="input_hint">ここに文字を入力（検索など）</string>
     <string name="input_set">入力欄へ</string>
     <string name="input_submit">決定</string>
+    <string name="ctl_mode_sphere">球面移動</string>
+    <string name="ctl_mode_plane">平面移動</string>
+    <string name="ctl_near">近く</string>
+    <string name="ctl_far">遠く</string>
+    <string name="ctl_reset">元に戻す</string>
+    <string name="ctl_sky_reset">背景の向き</string>
 </resources>

@@ -2,4 +2,5 @@
 <!-- SmartTube Flow -->
 <resources>
     <item name="action_flow_danmaku" type="id"/>
+    <item name="flow_focus_watcher" type="id"/>
 </resources>

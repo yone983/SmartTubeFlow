@@ -4,4 +4,10 @@
     <string name="input_hint">Type here (search etc.)</string>
     <string name="input_set">Insert</string>
     <string name="input_submit">Enter</string>
+    <string name="ctl_mode_sphere">Orbit</string>
+    <string name="ctl_mode_plane">Slide</string>
+    <string name="ctl_near">Near</string>
+    <string name="ctl_far">Far</string>
+    <string name="ctl_reset">Reset</string>
+    <string name="ctl_sky_reset">Sky reset</string>
 </resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Theater layout controls: hold a button to keep moving -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#C0181820"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
+
+    <Button android:id="@+id/ctl_mode" style="@style/CtlButton" android:layout_width="130dp" android:text="@string/ctl_mode_sphere" />
+    <Button android:id="@+id/ctl_left" style="@style/CtlButton" android:text="◀" />
+    <Button android:id="@+id/ctl_up" style="@style/CtlButton" android:text="▲" />
+    <Button android:id="@+id/ctl_down" style="@style/CtlButton" android:text="▼" />
+    <Button android:id="@+id/ctl_right" style="@style/CtlButton" android:text="▶" />
+    <Space android:layout_width="16dp" android:layout_height="1dp" />
+    <Button android:id="@+id/ctl_near" style="@style/CtlButton" android:layout_width="96dp" android:text="@string/ctl_near" />
+    <Button android:id="@+id/ctl_far" style="@style/CtlButton" android:layout_width="96dp" android:text="@string/ctl_far" />
+    <Space android:layout_width="16dp" android:layout_height="1dp" />
+    <Button android:id="@+id/ctl_smaller" style="@style/CtlButton" android:text="－" />
+    <Button android:id="@+id/ctl_bigger" style="@style/CtlButton" android:text="＋" />
+    <Space android:layout_width="16dp" android:layout_height="1dp" />
+    <Button android:id="@+id/ctl_keyboard" style="@style/CtlButton" android:text="⌨" />
+    <Button android:id="@+id/ctl_reset" style="@style/CtlButton" android:layout_width="110dp" android:text="@string/ctl_reset" />
+    <Button android:id="@+id/ctl_sky_reset" style="@style/CtlButton" android:layout_width="130dp" android:text="@string/ctl_sky_reset" />
+</LinearLayout>
