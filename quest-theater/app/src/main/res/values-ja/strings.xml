@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="input_hint">ここに文字を入力（検索など）</string>
+    <string name="input_set">入力欄へ</string>
+    <string name="input_submit">決定</string>
+</resources>

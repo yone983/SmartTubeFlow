@@ -8,6 +8,10 @@ import com.meta.spatial.core.Pose
 import com.meta.spatial.core.Quaternion
 import com.meta.spatial.core.SpatialFeature
 import com.meta.spatial.core.Vector3
+import android.view.inputmethod.EditorInfo
+import android.widget.Button
+import android.widget.EditText
+import com.meta.spatial.runtime.LayerConfig
 import com.meta.spatial.runtime.ReferenceSpace
 import com.meta.spatial.runtime.SceneTexture
 import com.meta.spatial.toolkit.AppSystemActivity
@@ -48,7 +52,46 @@ class TheaterActivity : AppSystemActivity() {
                 )
               },
           ),
+          PanelRegistration(R.layout.input_panel) {
+            config {
+              width = INPUT_WIDTH_M
+              height = INPUT_WIDTH_M * 120f / 900f
+              layoutWidthInDp = 900f
+              layoutHeightInDp = 120f
+              layerConfig = LayerConfig()
+              includeGlass = false
+            }
+            panel {
+              val root = requireNotNull(rootView)
+              val edit = root.findViewById<EditText>(R.id.input_text)
+              root.findViewById<Button>(R.id.input_set).setOnClickListener { sendText(edit, false) }
+              root.findViewById<Button>(R.id.input_submit).setOnClickListener { sendText(edit, true) }
+              edit.setOnEditorActionListener { _, actionId, _ ->
+                if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE ||
+                    actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_SEND) {
+                  sendText(edit, true)
+                  true
+                } else {
+                  false
+                }
+              }
+            }
+          },
       )
+
+  /** Sends the text to SmartTube Flow's focused text field (it can't get the system keyboard itself). */
+  private fun sendText(edit: EditText, submit: Boolean) {
+    val text = edit.text?.toString() ?: return
+    sendBroadcast(
+        Intent(ACTION_TEXT).apply {
+          setPackage(SMARTTUBE_PACKAGE)
+          putExtra("text", text)
+          putExtra("submit", submit)
+        })
+    if (submit) {
+      edit.setText("")
+    }
+  }
 
   override fun onSceneReady() {
     super.onSceneReady()
@@ -77,7 +120,14 @@ class TheaterActivity : AppSystemActivity() {
     Entity.createPanelEntity(
         R.id.smarttube_panel,
         // The user looks along +z (view origin yaw 0), so "in front" is +z
-        Transform(Pose(Vector3(0f, 1.4f, PANEL_DISTANCE_M), Quaternion(0f, 0f, 0f))),
+        Transform(Pose(Vector3(0f, 1.6f, PANEL_DISTANCE_M), Quaternion(0f, 0f, 0f))),
+        Grabbable(),
+    )
+
+    // Text input box, below and a bit closer than the main panel
+    Entity.createPanelEntity(
+        R.layout.input_panel,
+        Transform(Pose(Vector3(0f, 0.5f, INPUT_DISTANCE_M), Quaternion(0f, 0f, 0f))),
         Grabbable(),
     )
   }
@@ -107,5 +157,8 @@ class TheaterActivity : AppSystemActivity() {
     const val SMARTTUBE_ACTIVITY = "com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
     private const val PANEL_WIDTH_M = 3.2f
     private const val PANEL_DISTANCE_M = 3.0f
+    private const val INPUT_DISTANCE_M = 2.2f
+    private const val INPUT_WIDTH_M = 1.3f
+    private const val ACTION_TEXT = "io.github.yone983.smarttubeflow.action.THEATER_TEXT"
   }
 }

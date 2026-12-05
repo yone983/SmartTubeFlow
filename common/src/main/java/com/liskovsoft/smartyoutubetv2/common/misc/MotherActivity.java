@@ -218,6 +218,7 @@ public class MotherActivity extends FragmentActivity {
         applyCustomConfig();
 
         com.liskovsoft.smartyoutubetv2.common.flow.FlowBackButton.attachIfNeeded(this); // SmartTube Flow
+        com.liskovsoft.smartyoutubetv2.common.flow.FlowTextInput.onResume(this); // SmartTube Flow
 
         applyFullscreenModeIfNeeded();
 

@@ -453,6 +453,19 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
                 }
             });
             mProgressBar = (SeekBar) rootView.findViewById(R.id.playback_progress);
+            // SmartTube Flow: preview image when a pointer hovers the seek bar (Quest controllers, mouse)
+            new com.liskovsoft.smartyoutubetv2.tv.ui.widgets.flow.SeekHoverPreview(mProgressBar,
+                    new com.liskovsoft.smartyoutubetv2.tv.ui.widgets.flow.SeekHoverPreview.Source() {
+                        @Override
+                        public long getDurationMs() {
+                            return mTotalTimeInMs;
+                        }
+
+                        @Override
+                        public PlaybackSeekDataProvider getProvider() {
+                            return mSeekClient != null ? mSeekClient.getPlaybackSeekDataProvider() : null;
+                        }
+                    });
             mProgressBar.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {

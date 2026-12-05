@@ -443,6 +443,12 @@ public class VideoPlayerGlue extends MaxControlsVideoPlayerGlue<PlayerAdapter> i
             return false;
         }
 
+        // SmartTube Flow: long press on the on-screen rewind/fast forward = choose the step
+        if (action == mRewindAction || action == mFastForwardAction) {
+            mActionListener.onAction(R.id.action_seek_interval, 0);
+            return true;
+        }
+
         if (checkLongActionDisabled(action)) {
             return false;
         }
