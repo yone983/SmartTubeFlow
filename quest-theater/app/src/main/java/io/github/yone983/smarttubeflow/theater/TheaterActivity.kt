@@ -231,8 +231,8 @@ class TheaterActivity : AppSystemActivity() {
     val sky =
         Entity.create(
             listOf(
-                // Hittable so it can be grabbed and spun
-                Mesh("mesh://skybox".toUri(), hittable = MeshCollision.LineTest),
+                // Grabbed and spun from the controllers' state (see TheaterLayoutSystem#updateSkyDrag)
+                Mesh("mesh://skybox".toUri(), hittable = MeshCollision.NoCollision),
                 Material().apply { unlit = true },
                 Transform(Pose(Vector3(0f), layout.loadSky())),
             ),

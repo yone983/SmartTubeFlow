@@ -4,15 +4,12 @@ import android.content.Context
 import com.meta.spatial.core.Entity
 import com.meta.spatial.core.Pose
 import com.meta.spatial.core.Quaternion
+import com.meta.spatial.core.Query
 import com.meta.spatial.core.SystemBase
 import com.meta.spatial.core.Vector3
 import com.meta.spatial.runtime.ButtonBits
-import com.meta.spatial.runtime.HitInfo
-import com.meta.spatial.runtime.InputListener
-import com.meta.spatial.runtime.SceneObject
 import com.meta.spatial.toolkit.Controller
 import com.meta.spatial.toolkit.Scale
-import com.meta.spatial.toolkit.SceneObjectSystem
 import com.meta.spatial.toolkit.Transform
 import com.meta.spatial.toolkit.Visible
 import kotlin.math.PI
@@ -50,13 +47,11 @@ class TheaterLayoutSystem(
   private var lastMainPose: Pose? = null
   private var lastScale = -1f
   private var lastInputVisible: Boolean? = null
-  private var skyListenerAdded = false
 
   // Skydome drag
   private var dragSource: Entity? = null
   private var dragStartDir = Vector3(0f, 0f, 1f)
   private var dragStartRot = Quaternion(1f, 0f, 0f, 0f)
-  private var dragDistance = 10f
 
   fun resetPanel() {
     resetPanelRequested = true
@@ -86,7 +81,6 @@ class TheaterLayoutSystem(
 
     held?.let { applyMove(main, it, dt) }
     updateFollowers(main)
-    addSkyListener()
     updateSkyDrag()
   }
 
@@ -173,50 +167,65 @@ class TheaterLayoutSystem(
 
   // ---- Skydome: grab and spin ----
 
-  private fun addSkyListener() {
-    if (skyListenerAdded) return
+  /**
+   * Pinch (or trigger / grip) while the pointer isn't on one of our panels grabs the skydome; it then follows the pointer.
+   * Done from the controllers' state rather than from hits on the skydome mesh, which the pointer doesn't report.
+   */
+  private fun updateSkyDrag() {
     val sky = sky ?: return
-    val future = systemManager.findSystem<SceneObjectSystem>().getSceneObject(sky) ?: return
-    skyListenerAdded = true
-    future.thenAccept { sceneObject ->
-      sceneObject.addInputListener(
-          object : InputListener {
-            override fun onInput(
-                receiver: SceneObject,
-                hitInfo: HitInfo,
-                sourceOfInput: Entity,
-                changed: Int,
-                clicked: Int,
-                downTime: Long,
-            ): Boolean {
-              val pressed = changed and clicked
-              if ((pressed and GRAB_BUTTONS) != 0 && dragSource == null &&
-                  sourceOfInput.hasComponent<Controller>()) {
-                val center = sky.getComponent<Transform>().transform.t
-                dragStartDir = (hitInfo.point - center).normalize()
-                dragStartRot = sky.getComponent<Transform>().transform.q
-                dragDistance = hitInfo.distance
-                dragSource = sourceOfInput
-              }
-              return true
-            }
-          })
+
+    val source = dragSource
+    if (source != null) {
+      val controller = source.tryGetComponent<Controller>()
+      if (controller == null || !controller.isActive || (controller.buttonState and GRAB_BUTTONS) == 0) {
+        dragSource = null
+        return
+      }
+      val dir = forward(source) ?: return
+      val center = sky.getComponent<Transform>().transform.t
+      val rot = (arc(dragStartDir, dir) * dragStartRot).normalize()
+      sky.setComponent(Transform(Pose(center, rot)))
+      return
+    }
+
+    for (entity in Query.where { has(Controller.id, Transform.id) }.eval()) {
+      val controller = entity.getComponent<Controller>()
+      val pressed = controller.changedButtons and controller.buttonState and GRAB_BUTTONS
+      if (!controller.isActive || pressed == 0) continue
+      val ray = entity.getComponent<Transform>().transform
+      val dir = forward(entity) ?: continue
+      if (hitsPanel(ray.t, dir)) continue
+
+      dragSource = entity
+      dragStartDir = dir
+      dragStartRot = sky.getComponent<Transform>().transform.q
+      return
     }
   }
 
-  private fun updateSkyDrag() {
-    val source = dragSource ?: return
-    val sky = sky ?: return
-    val controller = source.tryGetComponent<Controller>()
-    if (controller == null || (controller.buttonState and GRAB_BUTTONS) == 0) {
-      dragSource = null
-      return
-    }
-    val ray = source.getComponent<Transform>().transform
-    val center = sky.getComponent<Transform>().transform.t
-    val dir = (ray * Vector3(0f, 0f, dragDistance) - center).normalize()
-    val rot = (arc(dragStartDir, dir) * dragStartRot).normalize()
-    sky.setComponent(Transform(Pose(center, rot)))
+  private fun forward(entity: Entity): Vector3? {
+    val pose = entity.tryGetComponent<Transform>()?.transform ?: return null
+    val dir = pose.q * Vector3(0f, 0f, 1f)
+    return if (dir.length() > 0.001f) dir.normalize() else null
+  }
+
+  /** The pointer ray hits the main panel, the control bar or the (visible) input box. */
+  private fun hitsPanel(origin: Vector3, dir: Vector3): Boolean {
+    main?.let { if (hitsQuad(it, origin, dir, PANEL_WIDTH_M * scale, PANEL_HEIGHT_M * scale)) return true }
+    bar?.let { if (hitsQuad(it, origin, dir, BAR_WIDTH_M, BAR_HEIGHT_M)) return true }
+    input?.let { if (inputVisible && hitsQuad(it, origin, dir, INPUT_WIDTH_M, INPUT_HEIGHT_M)) return true }
+    return false
+  }
+
+  private fun hitsQuad(entity: Entity, origin: Vector3, dir: Vector3, width: Float, height: Float): Boolean {
+    val pose = entity.tryGetComponent<Transform>()?.transform ?: return false
+    val normal = pose.q * Vector3(0f, 0f, 1f)
+    val denom = dir.dot(normal)
+    if (kotlin.math.abs(denom) < 1e-4f) return false
+    val t = (pose.t - origin).dot(normal) / denom
+    if (t <= 0f) return false
+    val local = pose.q.inverse() * (origin + dir * t - pose.t)
+    return kotlin.math.abs(local.x) <= width / 2f + HIT_MARGIN_M && kotlin.math.abs(local.y) <= height / 2f + HIT_MARGIN_M
   }
 
   // ---- Saving the layout ----
@@ -259,6 +268,7 @@ class TheaterLayoutSystem(
     const val INPUT_WIDTH_M = 1.9f
     const val INPUT_HEIGHT_M = INPUT_WIDTH_M * 120f / 900f
     private const val GAP_M = 0.04f
+    private const val HIT_MARGIN_M = 0.05f
     val DEFAULT_POSE = Pose(Vector3(0f, 1.6f, PANEL_DISTANCE_M), Quaternion(1f, 0f, 0f, 0f))
 
     private const val DEG = (PI / 180.0).toFloat()

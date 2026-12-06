@@ -109,6 +109,8 @@ public class MotherActivity extends FragmentActivity {
             mScreensaverManager.enable();
         }
 
+        com.liskovsoft.smartyoutubetv2.common.flow.FlowBackButton.onPointer(this, event); // SmartTube Flow
+
         return super.dispatchGenericMotionEvent(event);
     }
 
